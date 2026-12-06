@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>অনলাইন দল রেজিস্ট্রেশন — মহান বিজয় দিবস সিক্স-এ-সাইড ক্রিকেট টুর্নামেন্ট</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts for Crisp Bengali Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    body {
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      background-color: #f3f7f4;
+      color: #1e293b;
+    }
+
+    /* Custom subtle cricket pitch & victory pattern */
+    .hero-gradient {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 60%, #065f46 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-gradient::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(220, 38, 38, 0.35) 0%, rgba(220, 38, 38, 0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* Print Styling for Official Receipt */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #receipt-printable, #receipt-printable * {
+        visibility: visible;
+      }
+      #receipt-printable {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: 2px solid #064e3b !important;
+        padding: 16px !important;
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-700 selection:text-white">
+
+  <!-- Toast / Notification Banner -->
+  <div id="toast-box" class="fixed top-4 right-4 z-50 hidden transform transition-all duration-300 max-w-sm">
+    <div id="toast-content" class="flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border text-sm font-medium bg-white">
+      <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>
+      <span id="toast-message">বার্তা</span>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="max-w-5xl mx-auto px-4 py-6 sm:py-10">
+
+    <!-- 1. HEADER BANNER & KEY INFO -->
+    <header class="hero-gradient rounded-2xl shadow-xl text-white p-6 sm:p-8 border-b-4 border-red-600 mb-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-emerald-600/60 pb-5">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-900/70 border border-emerald-500/40 text-emerald-200 text-xs sm:text-sm font-semibold mb-2">
+            <i class="fa-solid fa-award text-amber-400"></i>
+            <span>আয়োজনে: বাংলাদেশ ইসলামী ছাত্রশিবির, দৌলতপুর উপজেলা শাখা</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white">
+            মহান বিজয় দিবস সিক্স-এ-সাইড ক্রিকেট টুর্নামেন্ট
+          </h1>
+          <p class="text-emerald-100 text-sm sm:text-base mt-1.5 flex items-center gap-2">
+            <i class="fa-solid fa-location-dot text-red-400"></i>
+            <span>ভেন্যু: দৌলতপুর পাইলট মাধ্যমিক বিদ্যালয়</span>
+          </p>
+        </div>
+
+        <div class="shrink-0 flex flex-col sm:flex-row md:flex-col gap-2">
+          <div class="bg-red-600 text-white px-4 py-2 rounded-xl text-center shadow-md border border-red-400/40">
+            <div class="text-xs uppercase tracking-wider text-red-100 font-semibold">রেজিস্ট্রেশনের শেষ তারিখ</div>
+            <div class="text-lg font-extrabold">২৩ ডিসেম্বর</div>
+          </div>
+          <div class="bg-emerald-950/80 text-emerald-100 px-4 py-1.5 rounded-xl text-center text-xs sm:text-sm border border-emerald-600/40">
+            <span class="font-bold text-amber-300">ড্র:</span> ২৪ ডিসেম্বর (দৌলতপুর উপজেলা অফিস)
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Info Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-5">
+        <!-- Schedule -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3.5 border border-white/15">
+          <div class="flex items-center gap-2 text-amber-300 font-bold text-sm mb-1">
+            <i class="fa-regular fa-calendar-days"></i>
+            <span>খেলার সময়সূচি</span>
+          </div>
+          <ul class="text-xs sm:text-sm space-y-0.5 text-emerald-50">
+            <li>• উদ্বোধনী ম্যাচ: <strong class="text-white">২৬ ডিসেম্বর</strong></li>
+            <li>• দ্বিতীয় দিন: <strong class="text-white">২৭ ডিসেম্বর</strong></li>
+            <li>• ফাইনাল ম্যাচ: <strong class="text-amber-300">২৯ ডিসেম্বর</strong></li>
+          </ul>
+        </div>
+
+        <!-- Format -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3.5 border border-white/15">
+          <div class="flex items-center gap-2 text-amber-300 font-bold text-sm mb-1">
+            <i class="fa-solid fa-baseball-bat-ball"></i>
+            <span>খেলার ফরম্যাট ও দল</span>
+          </div>
+          <ul class="text-xs sm:text-sm space-y-0.5 text-emerald-50">
+            <li>• ম্যাচ ওভার: <strong class="text-white">৬ ওভারের খেলা</strong></li>
+            <li>• মূল খেলোয়াড়: <strong class="text-white">৭ জন</strong></li>
+            <li>• অতিরিক্ত: <strong class="text-white">৪ জন (মোট ১১ জন)</strong></li>
+          </ul>
+        </div>
+
+        <!-- Entry Fee -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3.5 border border-white/15">
+          <div class="flex items-center gap-2 text-amber-300 font-bold text-sm mb-1">
+            <i class="fa-solid fa-money-bill-wave"></i>
+            <span>এন্ট্রি ফি ও শর্ত</span>
+          </div>
+          <div class="text-base font-extrabold text-white">১,০০০ টাকা <span class="text-xs font-normal text-emerald-200">(প্রতি দল)</span></div>
+          <p class="text-xs text-emerald-100 mt-0.5 leading-snug">
+            স্লট নিশ্চিত করতে <strong>৫০০ টাকা অগ্রিম</strong> বাধ্যতামূলক; প্রথম ম্যাচের আগে সম্পূর্ণ ফি পরিশোধ করতে হবে।
+          </p>
+        </div>
+
+        <!-- Prize Pool -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3.5 border border-white/15">
+          <div class="flex items-center gap-2 text-amber-300 font-bold text-sm mb-1">
+            <i class="fa-solid fa-trophy"></i>
+            <span>প্রাইজপুল</span>
+          </div>
+          <div class="text-xs sm:text-sm text-emerald-50 space-y-0.5">
+            <div>🏆 চ্যাম্পিয়ন: <strong class="text-amber-300 text-base">১০,০০০ টাকা</strong></div>
+            <div>🥈 রানার্স আপ: <strong class="text-white">৬,০০০ টাকা</strong></div>
+            <p class="text-[11px] text-emerald-200 leading-tight mt-1">*(অংশগ্রহণকারী দলের সংখ্যার ওপর নির্ভরশীল)*</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. INTERACTIVE REGISTRATION FORM VIEW -->
+    <main id="registration-section">
+      <form id="team-reg-form" novalidate class="space-y-6">
+
+        <!-- Section 1: Team General Info -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-emerald-900 text-white px-5 py-3.5 flex items-center justify-between">
+            <h2 class="text-base sm:text-lg font-bold flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-amber-500 text-emerald-950 font-extrabold text-sm flex items-center justify-center">১</span>
+              <span>দলের সাধারণ তথ্যাবলি (Team Information)</span>
+            </h2>
+            <span class="text-xs text-emerald-200 hidden sm:inline">* চিহ্নিত ঘরগুলো পূরণ করা আবশ্যক</span>
+          </div>
+
+          <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+            <!-- Team Name -->
+            <div>
+              <label for="teamName" class="block text-sm font-bold text-slate-700 mb-1">
+                দলের নাম (Team Name) <span class="text-red-600">*</span>
+              </label>
+              <input type="text" id="teamName" name="teamName" required placeholder="যেমন: দৌলতপুর টাইগার্স একাদশ"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none transition text-slate-900" />
+            </div>
+
+            <!-- Union / Area -->
+            <div>
+              <label for="teamArea" class="block text-sm font-bold text-slate-700 mb-1">
+                ইউনিয়ন / গ্রাম / এলাকা (Union / Area) <span class="text-red-600">*</span>
+              </label>
+              <input type="text" id="teamArea" name="teamArea" required placeholder="যেমন: দৌলতপুর সদর / ফিলিপনগর / প্রাগপুর"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none transition text-slate-900" />
+            </div>
+
+            <!-- Captain Name -->
+            <div>
+              <label for="captainName" class="block text-sm font-bold text-slate-700 mb-1">
+                অধিনায়কের নাম (Captain's Name) <span class="text-red-600">*</span>
+              </label>
+              <input type="text" id="captainName" name="captainName" required placeholder="অধিনায়কের পূর্ণ নাম লিখুন"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none transition text-slate-900" />
+            </div>
+
+            <!-- Captain Mobile -->
+            <div>
+              <label for="captainPhone" class="block text-sm font-bold text-slate-700 mb-1">
+                অধিনায়কের মোবাইল নম্বর (Captain's Mobile) <span class="text-red-600">*</span>
+              </label>
+              <input type="tel" id="captainPhone" name="captainPhone" required placeholder="01XXXXXXXXX"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none transition text-slate-900" />
+            </div>
+
+            <!-- Vice-Captain Name -->
+            <div>
+              <label for="viceCaptainName" class="block text-sm font-bold text-slate-700 mb-1">
+                সহ-অধিনায়ক / ম্যানেজারের নাম (Vice-Captain)
+              </label>
+              <input type="text" id="viceCaptainName" name="viceCaptainName" placeholder="সহ-অধিনায়ক বা ম্যানেজারের নাম (ঐচ্ছিক)"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none transition text-slate-900" />
+            </div>
+
+            <!-- Vice-Captain Mobile -->
+            <div>
+              <label for="viceCaptainPhone" class="block text-sm font-bold text-slate-700 mb-1">
+                সহ-অধিনায়ক / ম্যানেজারের মোবাইল নম্বর
+              </label>
+              <input type="tel" id="viceCaptainPhone" name="viceCaptainPhone" placeholder="01XXXXXXXXX (ঐচ্ছিক)"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none transition text-slate-900" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Squad List (11 Players) -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-emerald-900 text-white px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <h2 class="text-base sm:text-lg font-bold flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-amber-500 text-emerald-950 font-extrabold text-sm flex items-center justify-center">২</span>
+              <span>খেলোয়াড়দের তালিকা (৭ জন মূল + ৪ জন অতিরিক্ত = মোট ১১ জন)</span>
+            </h2>
+            <button type="button" id="sync-captain-btn"
+              class="self-start sm:self-auto text-xs bg-emerald-700 hover:bg-emerald-600 text-white px-3 py-1.5 rounded-lg border border-emerald-500/50 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
+              <span>১নং ঘরে অধিনায়কের তথ্য বসান</span>
+            </button>
+          </div>
+
+          <div class="p-5 sm:p-6 space-y-6">
+            <!-- Sub-section A: Main 7 Players -->
+            <div>
+              <div class="flex items-center justify-between mb-3 pb-2 border-b border-emerald-100">
+                <h3 class="text-base font-bold text-emerald-900 flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-xs font-extrabold">ক</span>
+                  <span>মূল ৭ জন খেলোয়াড় (Main 7 Players)</span>
+                </h3>
+                <span class="text-xs font-semibold text-red-600">কমপক্ষে মূল ৭ জনের নাম আবশ্যক</span>
+              </div>
+
+              <div id="main-players-container" class="space-y-3">
+                <!-- Dynamically generated 7 rows -->
+              </div>
+            </div>
+
+            <!-- Sub-section B: 4 Extra/Substitute Players -->
+            <div>
+              <div class="flex items-center justify-between mb-3 pb-2 border-b border-amber-200/70">
+                <h3 class="text-base font-bold text-amber-900 flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-xs font-extrabold">খ</span>
+                  <span>অতিরিক্ত ৪ জন খেলোয়াড় (4 Extra Players)</span>
+                </h3>
+                <span class="text-xs text-slate-500">স্কোয়াড পূর্ণ করতে নাম, মোবাইল ও ভূমিকা যুক্ত করুন</span>
+              </div>
+
+              <div id="extra-players-container" class="space-y-3">
+                <!-- Dynamically generated 4 rows -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Payment & Advance Fee Info -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-emerald-900 text-white px-5 py-3.5">
+            <h2 class="text-base sm:text-lg font-bold flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-amber-500 text-emerald-950 font-extrabold text-sm flex items-center justify-center">৩</span>
+              <span>পেমেন্ট ও অগ্রিম ফি সংক্রান্ত তথ্য</span>
+            </h2>
+          </div>
+
+          <div class="p-5 sm:p-6 space-y-5">
+            <!-- Official bKash Payment Highlight Box -->
+            <div class="bg-pink-50 border-2 border-pink-300 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start sm:items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-pink-600 text-white flex items-center justify-center text-xl shrink-0 shadow-sm">
+                  <i class="fa-solid fa-paper-plane"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wide text-pink-700">অফিসিয়াল বিকাশ নম্বর (Send Money / Personal)</div>
+                  <div class="text-xl sm:text-2xl font-extrabold text-slate-900 font-mono tracking-wider mt-0.5" id="official-bkash-num">01312972248</div>
+                  <p class="text-xs text-slate-600 mt-0.5">স্লট নিশ্চিত করতে <strong>৫০০ টাকা অগ্রিম</strong> বা সম্পূর্ণ <strong>১,০০০ টাকা</strong> পাঠিয়ে নিচে <strong>TrxID</strong> অবশ্যই প্রদান করুন।</p>
+                </div>
+              </div>
+              <button type="button" id="copy-bkash-btn"
+                class="self-start sm:self-center px-4 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-2 shrink-0">
+                <i class="fa-regular fa-copy"></i>
+                <span>বিকাশ নম্বর কপি করুন</span>
+              </button>
+            </div>
+
+            <!-- Payment Amount Selection -->
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-2">
+                পরিশোধিত টাকার পরিমাণ নির্বাচন করুন <span class="text-red-600">*</span>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <label class="relative flex items-start gap-3 p-4 rounded-xl border-2 border-emerald-600 bg-emerald-50/60 cursor-pointer transition hover:bg-emerald-50" id="opt-advance-card">
+                  <input type="radio" name="paidAmount" value="500" checked class="mt-1 w-4 h-4 text-emerald-700 focus:ring-emerald-600" />
+                  <div>
+                    <div class="font-bold text-emerald-950 text-base">৫০০ টাকা (অগ্রিম ফি — স্লট নিশ্চিতকরণ)</div>
+                    <p class="text-xs text-slate-600 mt-0.5">স্লট নিশ্চিত করতে ন্যূনতম ৫০০ টাকা অগ্রিম বাধ্যতামূলক। প্রথম ম্যাচের আগে বকেয়া <strong>৫০০ টাকা</strong> পরিশোধ করতে হবে।</p>
+                  </div>
+                </label>
+
+                <label class="relative flex items-start gap-3 p-4 rounded-xl border-2 border-slate-200 bg-white cursor-pointer transition hover:border-emerald-400" id="opt-full-card">
+                  <input type="radio" name="paidAmount" value="1000" class="mt-1 w-4 h-4 text-emerald-700 focus:ring-emerald-600" />
+                  <div>
+                    <div class="font-bold text-emerald-950 text-base">১,০০০ টাকা (সম্পূর্ণ এন্ট্রি ফি)</div>
+                    <p class="text-xs text-slate-600 mt-0.5">এককালীন পূর্ণ এন্ট্রি ফি পরিশোধ। প্রথম ম্যাচের আগে আর কোনো বকেয়া থাকবে না।</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- Payment Method -->
+              <div>
+                <label for="paymentMethod" class="block text-sm font-bold text-slate-700 mb-1">
+                  পেমেন্ট মাধ্যম <span class="text-red-600">*</span>
+                </label>
+                <select id="paymentMethod" name="paymentMethod" required
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none transition text-slate-900">
+                  <option value="বিকাশ (01312972248)" selected>বিকাশ (01312972248)</option>
+                  <option value="নগদ / হাতে হাতে (Cash)">নগদ / হাতে হাতে (Cash)</option>
+                  <option value="নগদ মোবাইল ব্যাংকিং (Nagad)">নগদ মোবাইল ব্যাংকিং (Nagad)</option>
+                </select>
+              </div>
+
+              <!-- Transaction ID / Reference -->
+              <div>
+                <label for="trxId" class="block text-sm font-bold text-slate-700 mb-1">
+                  বিকাশ / নগদ TrxID <span id="trx-required-star" class="text-red-600">*</span>
+                </label>
+                <input type="text" id="trxId" name="trxId" required placeholder="যেমন: BJK78X92LP"
+                  class="w-full px-4 py-2.5 rounded-xl border-2 border-pink-300 bg-pink-50/30 focus:border-pink-600 focus:ring-2 focus:ring-pink-600/20 outline-none transition font-mono uppercase text-slate-900" />
+              </div>
+
+              <!-- Organizer Receiver -->
+              <div>
+                <label for="receivedBy" class="block text-sm font-bold text-slate-700 mb-1">
+                  যার নিকট জমা / অবহিত করা হয়েছে <span class="text-red-600">*</span>
+                </label>
+                <select id="receivedBy" name="receivedBy" required
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none transition text-slate-900">
+                  <option value="সাকিব (01301-095114)" data-wa="8801301095114">সাকিব — 01301-095114</option>
+                  <option value="লিমন ইসলাম (01340730772)" data-wa="8801340730772">লিমন ইসলাম — 01340730772</option>
+                  <option value="সামিউল ইসলাম (01804527725)" data-wa="8801804527725">সামিউল ইসলাম — 01804527725</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Organizer Contact Info Strip -->
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs sm:text-sm text-amber-950 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="font-bold flex items-center gap-2">
+                <i class="fa-solid fa-phone-volume text-red-600"></i>
+                <span>যোগাযোগের নম্বরসমূহ:</span>
+              </div>
+              <div class="flex flex-wrap gap-x-4 gap-y-1 font-semibold">
+                <span>সাকিব: <a href="tel:01301095114" class="text-emerald-800 underline">01301-095114</a></span>
+                <span>লিমন ইসলাম: <a href="tel:01340730772" class="text-emerald-800 underline">01340730772</a></span>
+                <span>সামিউল ইসলাম: <a href="tel:01804527725" class="text-emerald-800 underline">01804527725</a></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: Declaration & Submit -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+          <div class="bg-slate-50 border-l-4 border-emerald-700 p-4 rounded-r-xl mb-5">
+            <h3 class="font-bold text-slate-900 text-sm mb-1.5">টুর্নামেন্টের সংক্ষিপ্ত নিয়মাবলি ও অঙ্গীকার:</h3>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-1 list-disc pl-5">
+              <li>প্রতিটি ম্যাচ <strong>৬ ওভার</strong> করে অনুষ্ঠিত হবে এবং প্রতি দলে <strong>৭ জন মূল + ৪ জন অতিরিক্ত (মোট ১১ জন)</strong> খেলোয়াড় থাকবে।</li>
+              <li>স্লট নিশ্চিত করতে <strong>৫০০ টাকা অগ্রিম</strong> বাধ্যতামূলক এবং <strong>প্রথম ম্যাচের আগে সম্পূর্ণ ফি (১,০০০ টাকা)</strong> পরিশোধ করতে হবে।</li>
+              <li>রেজিস্ট্রেশন শেষ <strong>২৩ ডিসেম্বর</strong> এবং ড্র অনুষ্ঠিত হবে <strong>২৪ ডিসেম্বর</strong> দৌলতপুর উপজেলা অফিসে।</li>
+              <li>মাঠে আম্পায়ার ও আয়োজক কমিটির সিদ্ধান্তই চূড়ান্ত বলে গণ্য হবে।</li>
+            </ul>
+          </div>
+
+          <label class="flex items-start gap-3 cursor-pointer select-none mb-6">
+            <input type="checkbox" id="declarationCheck" required
+              class="mt-1 w-5 h-5 rounded border-slate-300 text-emerald-700 focus:ring-emerald-600" />
+            <span class="text-sm sm:text-base font-semibold text-slate-800">
+              আমি/আমরা ঘোষণা করছি যে, প্রদত্ত সকল তথ্য সঠিক এবং আমরা টুর্নামেন্টের সকল নিয়মাবলি ও আম্পায়ারের সিদ্ধান্ত মেনে চলতে বাধ্য থাকব। <span class="text-red-600">*</span>
+            </span>
+          </label>
+
+          <div class="flex flex-col sm:flex-row items-center justify-end gap-3">
+            <button type="reset" id="reset-form-btn"
+              class="w-full sm:w-auto px-6 py-3 rounded-xl border border-slate-300 text-slate-700 font-bold hover:bg-slate-100 transition">
+              ফর্ম মুছুন
+            </button>
+            <button type="submit"
+              class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-base shadow-lg shadow-emerald-700/25 transition flex items-center justify-center gap-2.5">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>দল নিবন্ধন সম্পন্ন করুন ও রশিদ নিন</span>
+            </button>
+          </div>
+        </section>
+      </form>
+    </main>
+
+    <!-- 3. INSTANT DIGITAL CONFIRMATION & PRINTABLE RECEIPT VIEW (Hidden until submit) -->
+    <section id="confirmation-section" class="hidden space-y-6">
+      <!-- Celebratory Banner -->
+      <div class="no-print bg-emerald-50 border-2 border-emerald-600 rounded-2xl p-6 text-center shadow-sm">
+        <div class="w-16 h-16 rounded-full bg-emerald-600 text-white flex items-center justify-center text-3xl mx-auto mb-3 shadow-md">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-emerald-950">অভিনন্দন! আপনার দলের নিবন্ধন তথ্য প্রস্তুত হয়েছে</h2>
+        <p class="text-slate-700 text-sm sm:text-base mt-1 max-w-2xl mx-auto">
+          নিচে আপনার দলের <strong>ডিজিটাল মানি রিসিট ও নিবন্ধন স্লিপ</strong> তৈরি করা হয়েছে। নিচের বাটন থেকে সরাসরি <strong>WhatsApp-এ পাঠান</strong>, <strong>মেসেজ কপি করুন</strong> অথবা রশিদটি <strong>প্রিন্ট/পিডিএফ সংরক্ষণ</strong> করুন।
+        </p>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-5">
+          <a id="direct-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer"
+            class="px-5 py-3 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-sm sm:text-base shadow-md transition flex items-center gap-2">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span>সরাসরি WhatsApp-এ পাঠান</span>
+          </a>
+
+          <button type="button" id="copy-whatsapp-btn"
+            class="px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm sm:text-base shadow-md transition flex items-center gap-2">
+            <i class="fa-regular fa-copy"></i>
+            <span>মেসেজ কপি করুন</span>
+          </button>
+
+          <button type="button" id="print-receipt-btn"
+            class="px-5 py-3 rounded-xl bg-emerald-950 hover:bg-slate-900 text-white font-bold text-sm sm:text-base shadow-md transition flex items-center gap-2">
+            <i class="fa-solid fa-print"></i>
+            <span>প্রিন্ট / পিডিএফ সংরক্ষণ</span>
+          </button>
+
+          <button type="button" id="edit-back-btn"
+            class="px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-sm sm:text-base transition flex items-center gap-2">
+            <i class="fa-solid fa-pen-to-square"></i>
+            <span>তথ্য সংশোধন / নতুন দল</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- PRINTABLE OFFICIAL MONEY RECEIPT & TEAM SLIP -->
+      <div id="receipt-printable" class="bg-white rounded-2xl shadow-lg border-2 border-emerald-800 overflow-hidden">
+        <!-- Receipt Top Header -->
+        <div class="bg-emerald-900 text-white p-5 sm:p-6 border-b-4 border-red-600">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-xs sm:text-sm text-emerald-200 font-semibold">আয়োজনে: বাংলাদেশ ইসলামী ছাত্রশিবির, দৌলতপুর উপজেলা শাখা</p>
+              <h3 class="text-xl sm:text-2xl font-extrabold mt-0.5">মহান বিজয় দিবস সিক্স-এ-সাইড ক্রিকেট টুর্নামেন্ট</h3>
+              <p class="text-xs text-emerald-100 mt-1">ভেন্যু: দৌলতপুর পাইলট মাধ্যমিক বিদ্যালয় | ফরম্যাট: ৬ ওভার (৭ মূল + ৪ অতিরিক্ত = ১১ জন)</p>
+            </div>
+            <div class="bg-white text-emerald-950 px-4 py-2.5 rounded-xl border-2 border-amber-400 text-left sm:text-right shrink-0">
+              <div class="text-[11px] font-bold uppercase text-red-600">নিবন্ধন ও রশিদ আইডি</div>
+              <div id="rec-id" class="text-lg font-extrabold tracking-wide font-mono">#DB-2026-0000</div>
+              <div id="rec-date" class="text-xs text-slate-600 mt-0.5">তারিখ: ০৬/১২/২০২৬</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-5">
+          <!-- Slip Title Banner -->
+          <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 px-4 py-2 rounded-lg">
+            <span class="font-extrabold text-emerald-950 text-sm sm:text-base">ডিজিটাল মানি রিসিট ও নিবন্ধন স্লিপ (দলীয় কপি)</span>
+            <span id="rec-status-badge" class="px-3 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300">
+              অগ্রিম পরিশোধিত
+            </span>
+          </div>
+
+          <!-- Team & Payment Summary Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Team Details -->
+            <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/60">
+              <h4 class="font-bold text-emerald-900 text-sm border-b border-slate-200 pb-1.5 mb-2.5">দলের পরিচিতি</h4>
+              <dl class="space-y-1.5 text-sm">
+                <div class="flex justify-between gap-2">
+                  <dt class="text-slate-500">দলের নাম:</dt>
+                  <dd id="rec-team-name" class="font-extrabold text-slate-900 text-right">—</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-slate-500">এলাকা / ইউনিয়ন:</dt>
+                  <dd id="rec-team-area" class="font-semibold text-slate-800 text-right">—</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-slate-500">অধিনায়ক:</dt>
+                  <dd id="rec-captain" class="font-bold text-slate-900 text-right">—</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-slate-500">সহ-অধিনায়ক / ম্যানেজার:</dt>
+                  <dd id="rec-vice-captain" class="font-medium text-slate-800 text-right">—</dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- Payment Details -->
+            <div class="border border-emerald-200 rounded-xl p-4 bg-emerald-50/40">
+              <h4 class="font-bold text-emerald-900 text-sm border-b border-emerald-200 pb-1.5 mb-2.5">এন্ট্রি ফি ও পেমেন্ট বিবরণ</h4>
+              <dl class="space-y-1.5 text-sm">
+                <div class="flex justify-between gap-2">
+                  <dt class="text-slate-600">মোট নির্ধারিত এন্ট্রি ফি:</dt>
+                  <dd class="font-bold text-slate-900">১,০০০/- টাকা</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-slate-600">পরিশোধিত টাকা:</dt>
+                  <dd id="rec-paid" class="font-extrabold text-emerald-700 text-base">৫০০/- টাকা</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-slate-600">বকেয়া টাকা:</dt>
+                  <dd id="rec-due" class="font-extrabold text-red-600">৫০০/- টাকা</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-slate-600">মাধ্যম ও প্রাপক:</dt>
+                  <dd id="rec-method" class="font-semibold text-slate-800 text-right">—</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-slate-600">TrxID / রেফারেন্স:</dt>
+                  <dd id="rec-trx" class="font-mono font-extrabold text-pink-700 text-right">—</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <!-- Squad Roster Table -->
+          <div>
+            <h4 class="font-bold text-emerald-900 text-sm mb-2">নিবন্ধিত খেলোয়াড়দের তালিকা (স্কোয়াড)</h4>
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                    <th class="py-2 px-3 font-bold w-12">ক্রমিক</th>
+                    <th class="py-2 px-3 font-bold">খেলোয়াড়ের নাম</th>
+                    <th class="py-2 px-3 font-bold">ক্যাটাগরি</th>
+                    <th class="py-2 px-3 font-bold">ভূমিকা</th>
+                    <th class="py-2 px-3 font-bold">মোবাইল নম্বর</th>
+                  </tr>
+                </thead>
+                <tbody id="rec-squad-tbody" class="divide-y divide-slate-200">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Important Dates & Organizer Contacts Footer inside Receipt -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-700 space-y-2">
+            <div class="flex flex-wrap justify-between gap-2 font-semibold text-slate-800 border-b border-slate-200 pb-2">
+              <span>🗓️ রেজিস্ট্রেশন শেষ: ২৩ ডিসেম্বর</span>
+              <span>🎲 ড্র: ২৪ ডিসেম্বর (দৌলতপুর উপজেলা অফিস)</span>
+              <span>🏏 খেলা: ২৬, ২৭ ও ২৯ ডিসেম্বর</span>
+            </div>
+            <div>
+              <span class="font-bold text-red-700">যোগাযোগ:</span>
+              <span class="ml-1">সাকিব: <strong>01301-095114</strong> | লিমন ইসলাম: <strong>01340730772</strong> | সামিউল ইসলাম: <strong>01804527725</strong></span>
+            </div>
+            <div class="pt-4 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 text-[11px] text-slate-500">
+              <span>* বিঃদ্রঃ প্রথম ম্যাচের পূর্বে বকেয়া ফি পরিশোধ করা বাধ্যতামূলক। এই রশিদটি সংরক্ষণ করুন।</span>
+              <div class="text-center">
+                <div class="w-44 border-t border-slate-400 pt-1 font-bold text-slate-700">আয়োজক কমিটির স্বাক্ষর ও সিল</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WhatsApp Message Preview Box -->
+      <div class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+            <i class="fa-brands fa-whatsapp text-green-600 text-base"></i>
+            <span>হোয়াটসঅ্যাপ / মেসেজে পাঠানোর জন্য প্রস্তুতকৃত সারসংক্ষেপ:</span>
+          </h3>
+          <button type="button" id="copy-whatsapp-btn-secondary"
+            class="text-xs font-bold text-emerald-700 hover:text-emerald-900 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg border border-emerald-200 transition">
+            <i class="fa-regular fa-copy mr-1"></i> কপি করুন
+          </button>
+        </div>
+        <pre id="whatsapp-preview-text" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs sm:text-sm text-slate-800 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+      </div>
+    </section>
+
+    <!-- 4. REGISTERED TEAMS LIST & CSV EXPORT SECTION -->
+    <section id="registered-teams-section" class="no-print mt-8 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-slate-900 text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold flex items-center gap-2">
+            <i class="fa-solid fa-table-list text-amber-400"></i>
+            <span>নিবন্ধিত দলের তালিকা (এই ব্রাউজারে সংরক্ষিত — <span id="team-count-badge">০</span>টি দল)</span>
+          </h2>
+          <p class="text-xs text-slate-300 mt-0.5">এই ডিভাইসে পূরণ করা ফর্মগুলোর তালিকা এখানে জমা থাকে; চাইলে CSV (Excel) ফাইলে ডাউনলোড করতে পারবেন।</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="toggle-teams-table-btn"
+            class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm transition flex items-center gap-1.5">
+            <i class="fa-solid fa-eye"></i>
+            <span id="toggle-teams-label">তালিকা দেখুন</span>
+          </button>
+          <button type="button" id="download-csv-btn"
+            class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs sm:text-sm transition flex items-center gap-1.5">
+            <i class="fa-solid fa-file-csv"></i>
+            <span>CSV ডাউনলোড</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="registered-teams-body-wrap" class="hidden p-5">
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-2.5 px-3 font-bold">আইডি</th>
+                <th class="py-2.5 px-3 font-bold">দলের নাম</th>
+                <th class="py-2.5 px-3 font-bold">এলাকা</th>
+                <th class="py-2.5 px-3 font-bold">অধিনায়ক</th>
+                <th class="py-2.5 px-3 font-bold">জমা / বকেয়া</th>
+                <th class="py-2.5 px-3 font-bold">TrxID</th>
+                <th class="py-2.5 px-3 font-bold">রশিদ</th>
+              </tr>
+            </thead>
+            <tbody id="registered-teams-tbody" class="divide-y divide-slate-200">
+              <!-- Dynamically rendered from localStorage -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page Footer -->
+    <footer class="no-print mt-10 pt-5 border-t border-slate-200 text-center text-xs sm:text-sm text-slate-500">
+      <p class="font-semibold text-slate-700">আয়োজনে: বাংলাদেশ ইসলামী ছাত্রশিবির, দৌলতপুর উপজেলা শাখা</p>
+      <p class="mt-0.5">মহান বিজয় দিবস সিক্স-এ-সাইড ক্রিকেট টুর্নামেন্ট • ভেন্যু: দৌলতপুর পাইলট মাধ্যমিক বিদ্যালয়</p>
+    </footer>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const STORAGE_KEY = 'daulatpur_cricket_2026_teams_v1';
+      const mainContainer = document.getElementById('main-players-container');
+      const extraContainer = document.getElementById('extra-players-container');
+      const form = document.getElementById('team-reg-form');
+      const regSection = document.getElementById('registration-section');
+      const confSection = document.getElementById('confirmation-section');
+
+      const bengaliDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      const toBnNum = (num) => String(num).split('').map(d => bengaliDigits[d] ?? d).join('');
+
+      // Load saved teams safely from localStorage
+      function loadSavedTeams() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveTeams(teams) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(teams));
+        } catch (err) {
+          showToast('ব্রাউজারে তালিকা সংরক্ষণে সমস্যা হয়েছে।', 'error');
+        }
+      }
+
+      // Helper to render player input row
+      function createPlayerRow(index, isMain) {
+        const bnIndex = toBnNum(index < 10 ? '0' + index : index);
+        const roleLabel = index === 1 ? 'অধিনায়ক' : (isMain ? 'মূল খেলোয়াড়' : 'অতিরিক্ত');
+        const badgeColor = index === 1
+          ? 'bg-amber-500 text-emerald-950'
+          : (isMain ? 'bg-emerald-800 text-white' : 'bg-amber-100 text-amber-900 border border-amber-300');
+
+        const row = document.createElement('div');
+        row.className = `grid grid-cols-1 md:grid-cols-12 gap-2.5 p-3 rounded-xl border ${
+          isMain ? 'bg-slate-50/70 border-slate-200' : 'bg-amber-50/30 border-amber-200/70'
+        } items-center`;
+
+        row.innerHTML = `
+          <div class="md:col-span-2 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg ${badgeColor} font-bold text-xs flex items-center justify-center shrink-0">
+              ${bnIndex}
+            </span>
+            <span class="text-xs font-bold text-slate-600">${roleLabel} ${isMain ? '<span class="text-red-600">*</span>' : ''}</span>
+          </div>
+          <div class="md:col-span-4">
+            <input type="text" name="playerName_${index}" id="playerName_${index}"
+              ${isMain ? 'required' : ''}
+              placeholder="খেলোয়াড় ${bnIndex}-এর পূর্ণ নাম"
+              class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none text-sm" />
+          </div>
+          <div class="md:col-span-3">
+            <input type="tel" name="playerPhone_${index}" id="playerPhone_${index}"
+              placeholder="মোবাইল নম্বর"
+              class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none text-sm" />
+          </div>
+          <div class="md:col-span-3">
+            <select name="playerRole_${index}" id="playerRole_${index}"
+              class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none text-sm">
+              <option value="অলরাউন্ডার">অলরাউন্ডার</option>
+              <option value="ব্যাটসম্যান">ব্যাটসম্যান</option>
+              <option value="বোলার">বোলার</option>
+              <option value="উইকেটরক্ষক">উইকেটরক্ষক</option>
+            </select>
+          </div>
+        `;
+        return row;
+      }
+
+      // Render 7 main players and 4 extra players
+      for (let i = 1; i <= 7; i++) {
+        mainContainer.appendChild(createPlayerRow(i, true));
+      }
+      for (let i = 8; i <= 11; i++) {
+        extraContainer.appendChild(createPlayerRow(i, false));
+      }
+
+      // Sync Captain Info to Player 1
+      document.getElementById('sync-captain-btn').addEventListener('click', () => {
+        const capName = document.getElementById('captainName').value.trim();
+        const capPhone = document.getElementById('captainPhone').value.trim();
+        if (!capName) {
+          showToast('অনুগ্রহ করে প্রথমে ওপরের ঘরে অধিনায়কের নাম লিখুন।', 'error');
+          document.getElementById('captainName').focus();
+          return;
+        }
+        document.getElementById('playerName_1').value = capName;
+        if (capPhone) {
+          document.getElementById('playerPhone_1').value = capPhone;
+        }
+        showToast('১নং খেলোয়াড়ের ঘরে অধিনায়কের তথ্য বসানো হয়েছে!', 'success');
+      });
+
+      // Copy Official bKash Number Button
+      document.getElementById('copy-bkash-btn').addEventListener('click', () => {
+        const bkashNum = '01312972248';
+        const tempInput = document.createElement('textarea');
+        tempInput.value = bkashNum;
+        tempInput.style.position = 'fixed';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast('বিকাশ নম্বর (01312972248) কপি হয়েছে!', 'success');
+        } catch (err) {
+          showToast('নম্বর কপি করতে সমস্যা হয়েছে।', 'error');
+        }
+        document.body.removeChild(tempInput);
+      });
+
+      // Toggle TrxID requirement based on Payment Method
+      const paymentMethodSelect = document.getElementById('paymentMethod');
+      const trxInput = document.getElementById('trxId');
+      const trxStar = document.getElementById('trx-required-star');
+
+      paymentMethodSelect.addEventListener('change', () => {
+        const isCash = paymentMethodSelect.value.includes('Cash');
+        if (isCash) {
+          trxInput.removeAttribute('required');
+          trxStar.classList.add('hidden');
+          trxInput.placeholder = 'হাতে হাতে জমা দিলে ঐচ্ছিক';
+          trxInput.classList.remove('border-pink-300', 'bg-pink-50/30');
+          trxInput.classList.add('border-slate-300', 'bg-white');
+        } else {
+          trxInput.setAttribute('required', 'required');
+          trxStar.classList.remove('hidden');
+          trxInput.placeholder = 'যেমন: BJK78X92LP';
+          trxInput.classList.add('border-pink-300', 'bg-pink-50/30');
+          trxInput.classList.remove('border-slate-300', 'bg-white');
+        }
+      });
+
+      // Highlight selected payment option card
+      const paymentRadios = document.querySelectorAll('input[name="paidAmount"]');
+      const advanceCard = document.getElementById('opt-advance-card');
+      const fullCard = document.getElementById('opt-full-card');
+
+      paymentRadios.forEach(radio => {
+        radio.addEventListener('change', () => {
+          if (radio.value === '500' && radio.checked) {
+            advanceCard.classList.add('border-emerald-600', 'bg-emerald-50/60');
+            advanceCard.classList.remove('border-slate-200', 'bg-white');
+            fullCard.classList.remove('border-emerald-600', 'bg-emerald-50/60');
+            fullCard.classList.add('border-slate-200', 'bg-white');
+          } else {
+            fullCard.classList.add('border-emerald-600', 'bg-emerald-50/60');
+            fullCard.classList.remove('border-slate-200', 'bg-white');
+            advanceCard.classList.remove('border-emerald-600', 'bg-emerald-50/60');
+            advanceCard.classList.add('border-slate-200', 'bg-white');
+          }
+        });
+      });
+
+      // Toast Notification Utility (No alert() used)
+      let toastTimeout;
+      function showToast(message, type = 'success') {
+        const toastBox = document.getElementById('toast-box');
+        const toastContent = document.getElementById('toast-content');
+        const toastIcon = document.getElementById('toast-icon');
+        const toastMsg = document.getElementById('toast-message');
+
+        toastMsg.textContent = message;
+        if (type === 'error') {
+          toastContent.className = 'flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border border-red-200 text-sm font-semibold bg-red-50 text-red-900';
+          toastIcon.className = 'fa-solid fa-circle-exclamation text-red-600 text-lg';
+        } else {
+          toastContent.className = 'flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border border-emerald-200 text-sm font-semibold bg-emerald-50 text-emerald-950';
+          toastIcon.className = 'fa-solid fa-circle-check text-emerald-600 text-lg';
+        }
+
+        toastBox.classList.remove('hidden');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastBox.classList.add('hidden');
+        }, 3800);
+      }
+
+      // Render Receipt from a record object
+      function renderReceipt(record) {
+        document.getElementById('rec-id').textContent = record.regId;
+        document.getElementById('rec-date').textContent = `তারিখ: ${record.formattedDate}`;
+        document.getElementById('rec-team-name').textContent = record.teamName;
+        document.getElementById('rec-team-area').textContent = record.teamArea;
+        document.getElementById('rec-captain').textContent = `${record.captainName} (${record.captainPhone})`;
+        document.getElementById('rec-vice-captain').textContent = record.viceCaptainName
+          ? `${record.viceCaptainName}${record.viceCaptainPhone ? ' (' + record.viceCaptainPhone + ')' : ''}`
+          : '—';
+
+        document.getElementById('rec-paid').textContent = `${toBnNum(record.paidVal)}/- টাকা`;
+        document.getElementById('rec-due').textContent = `${toBnNum(record.dueVal)}/- টাকা`;
+        document.getElementById('rec-method').textContent = `${record.paymentMethod} → ${record.receivedBy}`;
+        document.getElementById('rec-trx').textContent = record.trxId;
+
+        const statusBadge = document.getElementById('rec-status-badge');
+        if (record.dueVal === 0) {
+          statusBadge.textContent = 'সম্পূর্ণ ফি পরিশোধিত';
+          statusBadge.className = 'px-3 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300';
+        } else {
+          statusBadge.textContent = `অগ্রিম পরিশোধিত (বকেয়া ${toBnNum(record.dueVal)}/-)`;
+          statusBadge.className = 'px-3 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300';
+        }
+
+        const tbody = document.getElementById('rec-squad-tbody');
+        tbody.innerHTML = '';
+        record.squad.forEach(p => {
+          const tr = document.createElement('tr');
+          tr.className = p.sl > 7 ? 'bg-amber-50/40' : 'bg-white';
+          tr.innerHTML = `
+            <td class="py-1.5 px-3 font-bold text-slate-700">${toBnNum(p.sl < 10 ? '0' + p.sl : p.sl)}</td>
+            <td class="py-1.5 px-3 font-bold text-slate-900">${p.name}</td>
+            <td class="py-1.5 px-3 text-xs font-semibold ${p.sl <= 7 ? 'text-emerald-800' : 'text-amber-800'}">${p.category}</td>
+            <td class="py-1.5 px-3 text-slate-700">${p.role}</td>
+            <td class="py-1.5 px-3 text-slate-700 font-mono text-xs">${p.phone}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        document.getElementById('whatsapp-preview-text').textContent = record.whatsappText;
+        const waBtn = document.getElementById('direct-whatsapp-link');
+        waBtn.href = `https://wa.me/${record.waNumber}?text=${encodeURIComponent(record.whatsappText)}`;
+      }
+
+      // Render Registered Teams Table
+      function renderRegisteredTeamsTable() {
+        const teams = loadSavedTeams();
+        document.getElementById('team-count-badge').textContent = toBnNum(teams.length);
+        const tbody = document.getElementById('registered-teams-tbody');
+        tbody.innerHTML = '';
+
+        if (!teams.length) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="7" class="py-6 px-4 text-center text-slate-500 font-medium">
+                এখনো কোনো দল এই ব্রাউজারে নিবন্ধন করেনি।
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        teams.forEach((team, idx) => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-slate-50';
+          tr.innerHTML = `
+            <td class="py-2 px-3 font-mono font-bold text-emerald-900 text-xs">${team.regId}</td>
+            <td class="py-2 px-3 font-bold text-slate-900">${team.teamName}</td>
+            <td class="py-2 px-3 text-slate-700">${team.teamArea}</td>
+            <td class="py-2 px-3 text-slate-800">${team.captainName} <span class="text-xs text-slate-500">(${team.captainPhone})</span></td>
+            <td class="py-2 px-3 font-semibold text-xs">
+              <span class="text-emerald-700">জমা: ${toBnNum(team.paidVal)}/-</span><br/>
+              <span class="text-red-600">বকেয়া: ${toBnNum(team.dueVal)}/-</span>
+            </td>
+            <td class="py-2 px-3 font-mono text-xs font-bold text-pink-700">${team.trxId}</td>
+            <td class="py-2 px-3">
+              <button type="button" data-team-idx="${idx}"
+                class="view-saved-receipt-btn px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition">
+                রশিদ দেখুন
+              </button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        document.querySelectorAll('.view-saved-receipt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.getAttribute('data-team-idx'), 10);
+            const target = teams[idx];
+            if (target) {
+              generatedWhatsAppText = target.whatsappText;
+              renderReceipt(target);
+              regSection.classList.add('hidden');
+              confSection.classList.remove('hidden');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+        });
+      }
+
+      // Toggle Registered Teams Table Visibility
+      const toggleTeamsBtn = document.getElementById('toggle-teams-table-btn');
+      const teamsBodyWrap = document.getElementById('registered-teams-body-wrap');
+      const toggleTeamsLabel = document.getElementById('toggle-teams-label');
+
+      toggleTeamsBtn.addEventListener('click', () => {
+        const isHidden = teamsBodyWrap.classList.contains('hidden');
+        if (isHidden) {
+          teamsBodyWrap.classList.remove('hidden');
+          toggleTeamsLabel.textContent = 'তালিকা লুকান';
+        } else {
+          teamsBodyWrap.classList.add('hidden');
+          toggleTeamsLabel.textContent = 'তালিকা দেখুন';
+        }
+      });
+
+      // Download Registered Teams as CSV
+      document.getElementById('download-csv-btn').addEventListener('click', () => {
+        const teams = loadSavedTeams();
+        if (!teams.length) {
+          showToast('ডাউনলোড করার মতো কোনো নিবন্ধিত দল নেই।', 'error');
+          return;
+        }
+
+        const headers = [
+          'Registration ID', 'Date', 'Team Name', 'Area/Union',
+          'Captain Name', 'Captain Phone', 'Vice-Captain',
+          'Paid Amount (BDT)', 'Due Amount (BDT)', 'Payment Method',
+          'Receiver', 'TrxID', 'Players Count'
+        ];
+
+        const escapeCsv = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+        const rows = teams.map(t => [
+          t.regId, t.formattedDate, t.teamName, t.teamArea,
+          t.captainName, t.captainPhone, t.viceCaptainName || '',
+          t.paidVal, t.dueVal, t.paymentMethod,
+          t.receivedBy, t.trxId, t.squad.length
+        ].map(escapeCsv).join(','));
+
+        const csvContent = '\uFEFF' + [headers.map(escapeCsv).join(','), ...rows].join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', 'daulatpur_cricket_tournament_teams.csv');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('CSV ফাইল ডাউনলোড শুরু হয়েছে!', 'success');
+      });
+
+      // Form Submission & Receipt Generation
+      let generatedWhatsAppText = '';
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const teamName = document.getElementById('teamName').value.trim();
+        const teamArea = document.getElementById('teamArea').value.trim();
+        const captainName = document.getElementById('captainName').value.trim();
+        const captainPhone = document.getElementById('captainPhone').value.trim();
+        const viceCaptainName = document.getElementById('viceCaptainName').value.trim();
+        const viceCaptainPhone = document.getElementById('viceCaptainPhone').value.trim();
+
+        if (!teamName || !teamArea || !captainName || !captainPhone) {
+          showToast('অনুগ্রহ করে দলের নাম, এলাকা, অধিনায়কের নাম ও মোবাইল নম্বর পূরণ করুন।', 'error');
+          return;
+        }
+
+        // Validate Main 7 Players and collect up to 11
+        const squad = [];
+        for (let i = 1; i <= 11; i++) {
+          const pName = document.getElementById(`playerName_${i}`).value.trim();
+          const pPhone = document.getElementById(`playerPhone_${i}`).value.trim();
+          const pRole = document.getElementById(`playerRole_${i}`).value;
+
+          if (i <= 7 && !pName) {
+            showToast(`মূল খেলোয়াড় ${toBnNum(i)}-এর নাম পূরণ করা আবশ্যক।`, 'error');
+            document.getElementById(`playerName_${i}`).focus();
+            return;
+          }
+
+          if (pName) {
+            squad.push({
+              sl: i,
+              name: pName,
+              phone: pPhone || '—',
+              role: pRole,
+              category: i <= 7 ? (i === 1 ? 'মূল (অধিনায়ক)' : 'মূল খেলোয়াড়') : 'অতিরিক্ত খেলোয়াড়'
+            });
+          }
+        }
+
+        if (!document.getElementById('declarationCheck').checked) {
+          showToast('অনুগ্রহ করে নিচে অঙ্গীকারনামার টিক চিহ্নটি প্রদান করুন।', 'error');
+          return;
+        }
+
+        // Payment Info
+        const paidVal = parseInt(document.querySelector('input[name="paidAmount"]:checked').value, 10);
+        const dueVal = 1000 - paidVal;
+        const paymentMethod = document.getElementById('paymentMethod').value;
+        const receiverSelect = document.getElementById('receivedBy');
+        const receivedBy = receiverSelect.value;
+        const waNumber = receiverSelect.options[receiverSelect.selectedIndex].getAttribute('data-wa') || '8801301095114';
+        const rawTrxId = document.getElementById('trxId').value.trim().toUpperCase();
+
+        if (!paymentMethod.includes('Cash') && !rawTrxId) {
+          showToast('বিকাশ বা নগদে টাকা পাঠালে অনুগ্রহ করে TrxID প্রদান করুন।', 'error');
+          document.getElementById('trxId').focus();
+          return;
+        }
+
+        const trxId = rawTrxId || 'হাতে হাতে জমা (Cash)';
+        const randomCode = Math.floor(1000 + Math.random() * 9000);
+        const regId = `#DB-2026-${randomCode}`;
+        const now = new Date();
+        const formattedDate = `${toBnNum(String(now.getDate()).padStart(2, '0'))}/${toBnNum(String(now.getMonth() + 1).padStart(2, '0'))}/${toBnNum(now.getFullYear())}`;
+
+        const squadLines = squad.map(p => `${toBnNum(p.sl)}. ${p.name} (${p.role}, ${p.phone})`).join('\n');
+        const whatsappText =
+`🏏 *মহান বিজয় দিবস সিক্স-এ-সাইড ক্রিকেট টুর্নামেন্ট*
+আয়োজনে: বাংলাদেশ ইসলামী ছাত্রশিবির, দৌলতপুর উপজেলা শাখা
+ভেন্যু: দৌলতপুর পাইলট মাধ্যমিক বিদ্যালয়
+
+📋 *অনলাইন দল নিবন্ধন তথ্য*
+• নিবন্ধন আইডি: *${regId}*
+• দলের নাম: *${teamName}*
+• এলাকা / ইউনিয়ন: ${teamArea}
+• অধিনায়ক: ${captainName} (${captainPhone})
+${viceCaptainName ? `• সহ-অধিনায়ক: ${viceCaptainName} ${viceCaptainPhone ? '(' + viceCaptainPhone + ')' : ''}\n` : ''}
+💰 *পেমেন্ট বিবরণ:*
+• পরিশোধিত ফি: *${toBnNum(paidVal)} টাকা*
+• বকেয়া ফি: *${toBnNum(dueVal)} টাকা*
+• মাধ্যম: ${paymentMethod}
+• প্রাপক: ${receivedBy}
+• TrxID: *${trxId}*
+
+👥 *খেলোয়াড় তালিকা (${toBnNum(squad.length)} জন):*
+${squadLines}
+
+🗓️ শেষ তারিখ: ২৩ ডিসেম্বর | ড্র: ২৪ ডিসেম্বর (উপজেলা অফিস)
+🏏 খেলা: ২৬, ২৭ ও ২৯ ডিসেম্বর`;
+
+        const record = {
+          regId,
+          formattedDate,
+          teamName,
+          teamArea,
+          captainName,
+          captainPhone,
+          viceCaptainName,
+          viceCaptainPhone,
+          paidVal,
+          dueVal,
+          paymentMethod,
+          receivedBy,
+          waNumber,
+          trxId,
+          squad,
+          whatsappText
+        };
+
+        // Save to localStorage and refresh table
+        const existing = loadSavedTeams();
+        existing.unshift(record);
+        saveTeams(existing);
+        renderRegisteredTeamsTable();
+
+        generatedWhatsAppText = whatsappText;
+        renderReceipt(record);
+
+        regSection.classList.add('hidden');
+        confSection.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('দলের নিবন্ধন রশিদ তৈরি ও তালিকায় সংরক্ষিত হয়েছে!', 'success');
+      });
+
+      // Print / Save PDF Button
+      document.getElementById('print-receipt-btn').addEventListener('click', () => {
+        window.print();
+      });
+
+      // Copy WhatsApp Message using document.execCommand('copy') for iframe compatibility
+      function copySummaryToClipboard() {
+        const tempTextarea = document.createElement('textarea');
+        tempTextarea.value = generatedWhatsAppText;
+        tempTextarea.style.position = 'fixed';
+        tempTextarea.style.left = '-9999px';
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+        try {
+          document.execCommand('copy');
+          showToast('মেসেজ কপি হয়েছে! এখন আয়োজকদের WhatsApp-এ পেস্ট করে পাঠিয়ে দিন।', 'success');
+        } catch (err) {
+          showToast('কপি করতে সমস্যা হয়েছে, অনুগ্রহ করে টেক্সট সিলেক্ট করে কপি করুন।', 'error');
+        }
+        document.body.removeChild(tempTextarea);
+      }
+
+      document.getElementById('copy-whatsapp-btn').addEventListener('click', copySummaryToClipboard);
+      document.getElementById('copy-whatsapp-btn-secondary').addEventListener('click', copySummaryToClipboard);
+
+      // Back to Edit Button
+      document.getElementById('edit-back-btn').addEventListener('click', () => {
+        confSection.classList.add('hidden');
+        regSection.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Initial render of saved teams badge & rows
+      renderRegisteredTeamsTable();
+    });
+  </script>
+</body>
+</html>
